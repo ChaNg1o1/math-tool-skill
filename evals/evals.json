@@ -1,0 +1,41 @@
+{
+  "skill_name": "math-tool",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我们仓库有 12 个订单、3 条产线、每条产线每天 8 小时，订单有截止时间、切换成本和某些机器兼容性限制。你先别直接写代码，先判断这是不是适合用数学方法做，如果适合应该走什么建模路线。",
+      "expected_output": "Identify this as primarily an optimization problem, likely CP-SAT or MILP, explain why, and list missing modeling details.",
+      "files": [],
+      "assertions": [
+        "Explicitly identifies optimization or scheduling as the dominant problem family.",
+        "Names at least one suitable optimization method such as CP-SAT, CP, MILP, or integer programming.",
+        "Explains why the problem is not primarily prediction or pure statistics.",
+        "Lists missing modeling inputs such as objective, processing times, switching semantics, or hard-vs-soft deadlines."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "我想知道新风控策略到底有没有降低坏账率。我们有上线前后数据，也有用户画像，但不是随机实验。请先帮我判断这件事能不能用数学或统计方法严谨分析，以及该用哪一类方法。",
+      "expected_output": "Identify this as a causal / statistical inference problem, distinguish intervention effect from correlation, and recommend causal modeling prerequisites.",
+      "files": [],
+      "assertions": [
+        "Explicitly identifies causality, intervention effect, or causal inference as primary rather than only generic statistics.",
+        "States that non-randomized pre/post comparison is insufficient for causal claims.",
+        "Mentions at least one suitable causal approach such as propensity score, DAG, DID, event study, or observational causal inference.",
+        "Lists missing identification requirements such as rollout mechanism, confounders, treatment definition, or comparison group."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "我们有一个服务依赖图，最近某个核心服务抖动后会连锁影响一串下游。我想评估哪些节点最关键、哪里最容易形成传播瓶颈。这个问题适不适合从数学角度建模？",
+      "expected_output": "Identify this as a graph / network problem, explain why graph structure is primary, and suggest centrality / flow / propagation style tools.",
+      "files": [],
+      "assertions": [
+        "Explicitly identifies graph, network, or dependency-structure analysis as the dominant lens.",
+        "Explains that relationship structure or propagation topology is the core reason for the method choice.",
+        "Mentions at least one graph-analysis tool family such as centrality, flow, cut, reachability, or propagation analysis.",
+        "Lists missing graph semantics such as edge meaning, directionality, weights, or failure propagation assumptions."
+      ]
+    }
+  ]
+}
